@@ -2,6 +2,12 @@
 
 Use ADR-lite entries. Add new decisions to the top.
 
+## 2026-03-13 - Drive combat timing through phased runtime events
+
+- Decision: Resolve attacks through explicit runtime phases (`windup`, `release`, `impact`, `recover`) instead of immediate kill resolution on typed matches.
+- Reason: Animation sync and sound sync need a shared event timeline before real assets are introduced.
+- Consequences: Typed matches now start a combat sequence, and future asset-backed animations and sounds can subscribe to the same phase model without redesigning the gameplay loop.
+
 ## 2026-03-13 - Keep typing input resolution inside the gameplay runtime
 
 - Decision: The Vue shell forwards keyboard input during active gameplay, but the runtime owns the input buffer, target matching, and kill resolution.

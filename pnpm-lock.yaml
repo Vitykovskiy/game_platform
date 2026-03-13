@@ -36,6 +36,10 @@ importers:
         version: 2.2.12(typescript@5.9.3)
 
   packages/game-runtime:
+    dependencies:
+      '@vitykovskiy/canvas-sprite-animations':
+        specifier: 0.1.5
+        version: 0.1.5
     devDependencies:
       typescript:
         specifier: ^5.8.2
@@ -522,6 +526,11 @@ packages:
       vite: 6.4.1(@types/node@24.12.0)
       vue: 3.5.30(typescript@5.9.3)
     dev: true
+
+  /@vitykovskiy/canvas-sprite-animations@0.1.5:
+    resolution: {integrity: sha512-6DDSqYFlt6UvV8mxYWjpBRqp48ff+aEnQqiGlGDyu5WZiTGsbs7a9IZYx4DlKc3+HAxsBgSqW2+1SGtoXc9/7w==}
+    engines: {node: '>=22.0.0'}
+    dev: false
 
   /@volar/language-core@2.4.15:
     resolution: {integrity: sha512-3VHw+QZU0ZG9IuQmzT68IyN4hZNd9GchGPhbD9+pa8CVv7rnoOZwo7T8weIbrRmihqy3ATpdfXFnqRrfPVK6CA==}

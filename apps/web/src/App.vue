@@ -37,9 +37,11 @@ const isRunning = computed(() => session.mode.value === 'running');
         <div class="session-stats">
           <span>Scenario: {{ session.runtimeState.value.scenarioTitle }}</span>
           <span>Input: {{ session.runtimeState.value.currentInput || '...' }}</span>
+          <span>Attack: {{ session.runtimeState.value.attackPhase }}</span>
           <span>
             Enemies: {{ session.runtimeState.value.enemiesRemaining }}/{{ session.runtimeState.value.totalEnemies }}
           </span>
+          <span>Event: {{ session.runtimeState.value.lastEvent }}</span>
         </div>
         <div class="actions">
           <button class="primary-action" v-if="isRunning" @click="session.pause">Pause</button>

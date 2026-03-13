@@ -11,5 +11,8 @@
   },
   "devDependencies": {
     "typescript": "^5.8.2"
+  },
+  "dependencies": {
+    "@vitykovskiy/canvas-sprite-animations": "0.1.5"
   }
 }

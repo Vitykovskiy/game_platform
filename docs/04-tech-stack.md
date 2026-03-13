@@ -42,6 +42,11 @@ Record only official or primary sources for selected technologies.
   Key best practices: Use workspaces for dependency isolation, shared packages, and monorepo discipline rather than ad hoc copy-paste between apps.
   Project conventions: Prefer shared packages for content schema, engine primitives, and future cross-app types.
 
+- Technology: @vitykovskiy/canvas-sprite-animations
+  Official docs: https://github.com/Vitykovskiy/sprite-animations
+  Key best practices: Keep animation playback data-driven, isolate rendering behind a small adapter, and let gameplay systems trigger animation phases instead of coupling animation state to UI components.
+  Project conventions: Use the library inside the runtime package for combat effects and future sprite playback, not inside Vue components.
+
 ## Project Conventions
 
 - Prefer TypeScript across application and shared packages.
