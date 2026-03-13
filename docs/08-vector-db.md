@@ -2,7 +2,7 @@
 
 ## Current Position
 
-Default status: `Not enabled`
+Default status: `Approved for setup, awaiting OpenAI API key`
 
 Vector DB is optional and must not be activated automatically.
 
@@ -27,16 +27,16 @@ Potential use cases:
 
 ## If Enabled, Record The Following
 
-- Business use case:
-- Data to index:
-- Canonical source of truth:
-- Embedding provider:
-- Embedding model:
-- Chunking strategy:
-- Indexing and sync policy:
-- Retrieval policy:
-- Cost considerations:
-- Risks:
+- Business use case: semantic retrieval over project documentation, content specifications, and future gameplay/domain notes
+- Data to index: repository docs, structured content definitions, and future design or knowledge documents approved for indexing
+- Canonical source of truth: repository files remain canonical; vector DB is a retrieval layer, not a source of truth
+- Embedding provider: OpenAI
+- Embedding model: `text-embedding-3-small`
+- Chunking strategy: TBD when ingestion workflow is implemented
+- Indexing and sync policy: manual or scripted sync from repository sources; no autonomous source mutation
+- Retrieval policy: retrieval augments search and grounding only; final project state still comes from repository docs and code
+- Cost considerations: embedding cost depends on indexed volume and re-index frequency; start narrow
+- Risks: stale embeddings, unnecessary indexing scope, and false confidence if retrieval diverges from canonical docs
 
 ## Supported Embedding Modes
 
@@ -69,3 +69,16 @@ The agent may start `docker-compose.vector-db.yml` only after:
 2. the embedding provider or model is chosen;
 3. the decision is documented here;
 4. required `.env` values are filled.
+
+## Current Setup State
+
+- User approval: `Yes`
+- Provider selected: `OpenAI`
+- Model selected: `text-embedding-3-small`
+- `.env` prepared: `Yes`
+- `OPENAI_API_KEY` filled: `No`
+- Qdrant started: `No`
+
+## Remaining Action
+
+Fill `OPENAI_API_KEY` in `.env`. After that, the agent can start `docker-compose.vector-db.yml`.
