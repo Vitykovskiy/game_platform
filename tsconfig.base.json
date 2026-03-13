@@ -9,6 +9,11 @@
     "isolatedModules": true,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {
+      "@game-platform/content-config": ["packages/content-config/src/index.ts"],
+      "@game-platform/game-runtime": ["packages/game-runtime/src/index.ts"]
+    },
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": []
   }

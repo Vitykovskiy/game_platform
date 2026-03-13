@@ -9,6 +9,7 @@
     "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
+    "@game-platform/content-config": "workspace:*",
     "@game-platform/game-runtime": "workspace:*",
     "vue": "^3.5.13"
   },

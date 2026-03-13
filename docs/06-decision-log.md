@@ -2,6 +2,12 @@
 
 Use ADR-lite entries. Add new decisions to the top.
 
+## 2026-03-13 - Move scenario and asset definitions into a shared content package
+
+- Decision: Store the first scenario, attack configuration, and asset manifest in `packages/content-config` and load them into the runtime through a resolver.
+- Reason: The next stage of the project requires content changes without editing low-level runtime code.
+- Consequences: Runtime defaults are now driven by content schema, and future designer-facing workflows can build on the same manifest format.
+
 ## 2026-03-13 - Drive combat timing through phased runtime events
 
 - Decision: Resolve attacks through explicit runtime phases (`windup`, `release`, `impact`, `recover`) instead of immediate kill resolution on typed matches.

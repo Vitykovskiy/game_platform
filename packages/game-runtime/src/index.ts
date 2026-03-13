@@ -1,3 +1,4 @@
+import { resolveContentSet, sampleContentSet, type ResolvedContent, type ScenarioDefinition } from '@game-platform/content-config';
 import { createCombatEffectsAdapter } from './combat-effects';
 import { createSoundScheduler } from './sound';
 
@@ -39,6 +40,7 @@ export type GameRuntime = {
 
 type RuntimeOptions = {
   host: HTMLDivElement;
+  content?: ResolvedContent;
   onStateChange: (snapshot: RuntimeSnapshot) => void;
 };
 
@@ -55,31 +57,37 @@ type EnemyState = {
 };
 
 type ScenarioState = {
+  id: string;
   title: string;
+  viewport: {
+    width: number;
+    height: number;
+  };
+  player: {
+    x: number;
+    y: number;
+    radius: number;
+  };
+  attackTimeline: AttackTimelineState;
   enemies: EnemyState[];
 };
 
-const VIEWPORT_WIDTH = 960;
-const VIEWPORT_HEIGHT = 640;
-const PLAYER_POSITION = { x: 480, y: 500 };
-const PLAYER_RADIUS = 28;
-
-const SAMPLE_SCENARIO: ScenarioState = {
-  title: 'Crypt Gate',
-  enemies: [
-    { id: 'ghoul-1', name: 'ghoul', x: 120, y: 90, radius: 26, speed: 0.95, isAlive: true, impactFlash: 0, isTargeted: false },
-    { id: 'wretch-1', name: 'wretch', x: 820, y: 110, radius: 24, speed: 1.05, isAlive: true, impactFlash: 0, isTargeted: false },
-    { id: 'shade-1', name: 'shade', x: 180, y: 250, radius: 22, speed: 1.2, isAlive: true, impactFlash: 0, isTargeted: false },
-    { id: 'reaver-1', name: 'reaver', x: 760, y: 210, radius: 28, speed: 0.8, isAlive: true, impactFlash: 0, isTargeted: false },
-  ],
+type AttackTimelineState = {
+  windupMs: number;
+  releaseMs: number;
+  impactMs: number;
+  recoverMs: number;
 };
 
-const ATTACK_PHASES = {
+const DEFAULT_ATTACK_TIMELINE: AttackTimelineState = {
   windupMs: 180,
   releaseMs: 320,
   impactMs: 520,
   recoverMs: 700,
-} as const;
+};
+
+const DEFAULT_CONTENT = resolveContentSet(sampleContentSet, 'crypt-gate');
+const DEFAULT_SCENARIO = mapScenarioDefinition(DEFAULT_CONTENT.scenario);
 
 type ActiveAttack = {
   targetId: string;
@@ -96,15 +104,15 @@ export function createInitialRuntimeSnapshot(): RuntimeSnapshot {
     tick: 0,
     currentInput: '',
     matchedEnemyName: null,
-    enemiesRemaining: SAMPLE_SCENARIO.enemies.length,
-    totalEnemies: SAMPLE_SCENARIO.enemies.length,
-    scenarioTitle: SAMPLE_SCENARIO.title,
+    enemiesRemaining: DEFAULT_SCENARIO.enemies.length,
+    totalEnemies: DEFAULT_SCENARIO.enemies.length,
+    scenarioTitle: DEFAULT_SCENARIO.title,
     lastEvent: 'Runtime idle',
     viewport: {
-      width: VIEWPORT_WIDTH,
-      height: VIEWPORT_HEIGHT,
+      width: DEFAULT_SCENARIO.viewport.width,
+      height: DEFAULT_SCENARIO.viewport.height,
     },
-    enemies: SAMPLE_SCENARIO.enemies.map((enemy) => ({
+    enemies: DEFAULT_SCENARIO.enemies.map((enemy) => ({
       id: enemy.id,
       isAlive: enemy.isAlive,
       name: enemy.name,
@@ -114,6 +122,8 @@ export function createInitialRuntimeSnapshot(): RuntimeSnapshot {
 }
 
 export function createGameRuntime(options: RuntimeOptions): GameRuntime {
+  const resolvedContent = options.content ?? DEFAULT_CONTENT;
+  const baseScenario = mapScenarioDefinition(resolvedContent.scenario);
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d');
 
@@ -121,8 +131,8 @@ export function createGameRuntime(options: RuntimeOptions): GameRuntime {
     throw new Error('Canvas 2D context is not available.');
   }
 
-  canvas.width = VIEWPORT_WIDTH;
-  canvas.height = VIEWPORT_HEIGHT;
+  canvas.width = baseScenario.viewport.width;
+  canvas.height = baseScenario.viewport.height;
   canvas.style.width = '100%';
   canvas.style.height = '100%';
   canvas.style.display = 'block';
@@ -135,11 +145,11 @@ export function createGameRuntime(options: RuntimeOptions): GameRuntime {
   let attackPhase: AttackPhase = 'idle';
   let currentInput = '';
   let lastEvent = 'Runtime ready';
-  let scenario = cloneScenario(SAMPLE_SCENARIO);
+  let scenario = cloneScenario(baseScenario);
   let activeAttack: ActiveAttack | null = null;
   let lastFrameTime = 0;
   const soundScheduler = createSoundScheduler();
-  const effectsAdapter = createCombatEffectsAdapter();
+  const effectsAdapter = createCombatEffectsAdapter(resolvedContent);
 
   const publish = () => {
     const matchedEnemy = findMatchedEnemy(scenario.enemies, currentInput);
@@ -155,36 +165,36 @@ export function createGameRuntime(options: RuntimeOptions): GameRuntime {
       scenarioTitle: scenario.title,
       lastEvent,
       viewport: {
-        width: VIEWPORT_WIDTH,
-        height: VIEWPORT_HEIGHT,
+        width: scenario.viewport.width,
+        height: scenario.viewport.height,
       },
       enemies: scenario.enemies.map((enemy) => ({
         id: enemy.id,
         isAlive: enemy.isAlive,
         name: enemy.name,
-        progress: distanceToPlayer(enemy) / 560,
+        progress: distanceToPlayer(enemy, scenario.player) / 560,
       })),
     });
   };
 
   const drawFloor = () => {
-    const gradient = context.createLinearGradient(0, 0, 0, VIEWPORT_HEIGHT);
+    const gradient = context.createLinearGradient(0, 0, 0, scenario.viewport.height);
     gradient.addColorStop(0, '#20110f');
     gradient.addColorStop(1, '#0b1217');
     context.fillStyle = gradient;
-    context.fillRect(0, 0, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
+    context.fillRect(0, 0, scenario.viewport.width, scenario.viewport.height);
 
     context.strokeStyle = 'rgba(240, 213, 188, 0.06)';
-    for (let column = -VIEWPORT_HEIGHT; column < VIEWPORT_WIDTH + VIEWPORT_HEIGHT; column += 64) {
+    for (let column = -scenario.viewport.height; column < scenario.viewport.width + scenario.viewport.height; column += 64) {
       context.beginPath();
       context.moveTo(column, 0);
-      context.lineTo(column + VIEWPORT_HEIGHT, VIEWPORT_HEIGHT);
+      context.lineTo(column + scenario.viewport.height, scenario.viewport.height);
       context.stroke();
     }
-    for (let column = VIEWPORT_WIDTH + VIEWPORT_HEIGHT; column > -VIEWPORT_HEIGHT; column -= 64) {
+    for (let column = scenario.viewport.width + scenario.viewport.height; column > -scenario.viewport.height; column -= 64) {
       context.beginPath();
       context.moveTo(column, 0);
-      context.lineTo(column - VIEWPORT_HEIGHT, VIEWPORT_HEIGHT);
+      context.lineTo(column - scenario.viewport.height, scenario.viewport.height);
       context.stroke();
     }
   };
@@ -192,20 +202,20 @@ export function createGameRuntime(options: RuntimeOptions): GameRuntime {
   const drawPlayer = () => {
     context.fillStyle = '#f0d5bc';
     context.beginPath();
-    context.arc(PLAYER_POSITION.x, PLAYER_POSITION.y, PLAYER_RADIUS, 0, Math.PI * 2);
+    context.arc(scenario.player.x, scenario.player.y, scenario.player.radius, 0, Math.PI * 2);
     context.fill();
 
     if (attackPhase === 'windup' || attackPhase === 'release') {
       context.strokeStyle = 'rgba(247, 202, 164, 0.65)';
       context.lineWidth = 3;
       context.beginPath();
-      context.arc(PLAYER_POSITION.x, PLAYER_POSITION.y, PLAYER_RADIUS + 20, 0, Math.PI * 2);
+      context.arc(scenario.player.x, scenario.player.y, scenario.player.radius + 20, 0, Math.PI * 2);
       context.stroke();
     }
 
     context.fillStyle = 'rgba(240, 213, 188, 0.18)';
     context.beginPath();
-    context.arc(PLAYER_POSITION.x, PLAYER_POSITION.y, PLAYER_RADIUS + 38, 0, Math.PI * 2);
+    context.arc(scenario.player.x, scenario.player.y, scenario.player.radius + 38, 0, Math.PI * 2);
     context.fill();
   };
 
@@ -263,7 +273,7 @@ export function createGameRuntime(options: RuntimeOptions): GameRuntime {
       drawEnemy(enemy);
     }
 
-    effectsAdapter.draw(context, resolveArrowFlight(scenario.enemies, activeAttack));
+    effectsAdapter.draw(context, resolveArrowFlight(scenario, activeAttack));
     drawHud();
   };
 
@@ -273,10 +283,10 @@ export function createGameRuntime(options: RuntimeOptions): GameRuntime {
         continue;
       }
 
-      const vectorX = PLAYER_POSITION.x - enemy.x;
-      const vectorY = PLAYER_POSITION.y - enemy.y;
+      const vectorY = scenario.player.y - enemy.y;
+      const vectorX = scenario.player.x - enemy.x;
       const distance = Math.max(1, Math.hypot(vectorX, vectorY));
-      const desiredDistance = PLAYER_RADIUS + enemy.radius + 16;
+      const desiredDistance = scenario.player.radius + enemy.radius + 16;
 
       if (distance > desiredDistance) {
         enemy.x += (vectorX / distance) * enemy.speed;
@@ -316,7 +326,7 @@ export function createGameRuntime(options: RuntimeOptions): GameRuntime {
 
   const start = () => {
     cancelAnimationFrame(frameId);
-    scenario = cloneScenario(SAMPLE_SCENARIO);
+    scenario = cloneScenario(baseScenario);
     phase = 'booting';
     attackPhase = 'idle';
     tick = 0;
@@ -357,7 +367,7 @@ export function createGameRuntime(options: RuntimeOptions): GameRuntime {
 
   const stop = () => {
     cancelAnimationFrame(frameId);
-    scenario = cloneScenario(SAMPLE_SCENARIO);
+    scenario = cloneScenario(baseScenario);
     phase = 'idle';
     attackPhase = 'idle';
     tick = 0;
@@ -465,16 +475,16 @@ export function createGameRuntime(options: RuntimeOptions): GameRuntime {
       return;
     }
 
-    if (activeAttack.elapsedMs >= ATTACK_PHASES.releaseMs && !activeAttack.releaseTriggered) {
+    if (activeAttack.elapsedMs >= scenario.attackTimeline.releaseMs && !activeAttack.releaseTriggered) {
       activeAttack.releaseTriggered = true;
       activeAttack.phase = 'release';
       attackPhase = 'release';
       lastEvent = `Release: ${targetEnemy.name}`;
       soundScheduler.playPhase('release');
-      effectsAdapter.playRelease({ x: PLAYER_POSITION.x, y: PLAYER_POSITION.y - 16 });
+      effectsAdapter.playRelease({ x: scenario.player.x, y: scenario.player.y - 16 });
     }
 
-    if (activeAttack.elapsedMs >= ATTACK_PHASES.impactMs && !activeAttack.impactTriggered) {
+    if (activeAttack.elapsedMs >= scenario.attackTimeline.impactMs && !activeAttack.impactTriggered) {
       activeAttack.impactTriggered = true;
       activeAttack.phase = 'impact';
       attackPhase = 'impact';
@@ -486,11 +496,11 @@ export function createGameRuntime(options: RuntimeOptions): GameRuntime {
       effectsAdapter.playImpact({ x: targetEnemy.x, y: targetEnemy.y });
     }
 
-    if (activeAttack.elapsedMs >= ATTACK_PHASES.windupMs && !activeAttack.releaseTriggered) {
+    if (activeAttack.elapsedMs >= scenario.attackTimeline.windupMs && !activeAttack.releaseTriggered) {
       attackPhase = 'windup';
-    } else if (activeAttack.elapsedMs < ATTACK_PHASES.impactMs) {
+    } else if (activeAttack.elapsedMs < scenario.attackTimeline.impactMs) {
       attackPhase = 'release';
-    } else if (activeAttack.elapsedMs < ATTACK_PHASES.recoverMs) {
+    } else if (activeAttack.elapsedMs < scenario.attackTimeline.recoverMs) {
       attackPhase = 'recover';
       lastEvent = 'Recover';
     } else {
@@ -511,13 +521,17 @@ export function createGameRuntime(options: RuntimeOptions): GameRuntime {
 
 function cloneScenario(source: ScenarioState): ScenarioState {
   return {
+    id: source.id,
     title: source.title,
+    viewport: { ...source.viewport },
+    player: { ...source.player },
+    attackTimeline: { ...source.attackTimeline },
     enemies: source.enemies.map((enemy) => ({ ...enemy })),
   };
 }
 
-function distanceToPlayer(enemy: EnemyState): number {
-  return Math.hypot(PLAYER_POSITION.x - enemy.x, PLAYER_POSITION.y - enemy.y);
+function distanceToPlayer(enemy: EnemyState, player: ScenarioState['player']): number {
+  return Math.hypot(player.x - enemy.x, player.y - enemy.y);
 }
 
 function findMatchedEnemy(enemies: EnemyState[], input: string): EnemyState | undefined {
@@ -528,23 +542,53 @@ function findMatchedEnemy(enemies: EnemyState[], input: string): EnemyState | un
   return enemies.find((enemy) => enemy.isAlive && enemy.name.startsWith(input));
 }
 
-function resolveArrowFlight(enemies: EnemyState[], attack: ActiveAttack | null) {
+function resolveArrowFlight(scenario: ScenarioState, attack: ActiveAttack | null) {
   if (!attack || attack.phase === 'windup' || attack.phase === 'recover') {
     return null;
   }
 
-  const targetEnemy = enemies.find((enemy) => enemy.id === attack.targetId && enemy.isAlive);
+  const targetEnemy = scenario.enemies.find((enemy: EnemyState) => enemy.id === attack.targetId && enemy.isAlive);
 
   if (!targetEnemy) {
     return null;
   }
 
-  const releaseWindow = ATTACK_PHASES.impactMs - ATTACK_PHASES.releaseMs;
-  const progress = (attack.elapsedMs - ATTACK_PHASES.releaseMs) / releaseWindow;
+  const releaseWindow = scenario.attackTimeline.impactMs - scenario.attackTimeline.releaseMs;
+  const progress = (attack.elapsedMs - scenario.attackTimeline.releaseMs) / releaseWindow;
 
   return {
-    from: { x: PLAYER_POSITION.x, y: PLAYER_POSITION.y - 14 },
+    from: { x: scenario.player.x, y: scenario.player.y - 14 },
     to: { x: targetEnemy.x, y: targetEnemy.y },
     progress,
+  };
+}
+
+function mapScenarioDefinition(definition: ScenarioDefinition): ScenarioState {
+  return {
+    id: definition.id,
+    title: definition.title,
+    viewport: definition.viewport,
+    player: {
+      x: definition.player.spawn.x,
+      y: definition.player.spawn.y,
+      radius: definition.player.radius,
+    },
+    attackTimeline: {
+      windupMs: definition.attack.timeline.windupMs ?? DEFAULT_ATTACK_TIMELINE.windupMs,
+      releaseMs: definition.attack.timeline.releaseMs ?? DEFAULT_ATTACK_TIMELINE.releaseMs,
+      impactMs: definition.attack.timeline.impactMs ?? DEFAULT_ATTACK_TIMELINE.impactMs,
+      recoverMs: definition.attack.timeline.recoverMs ?? DEFAULT_ATTACK_TIMELINE.recoverMs,
+    },
+    enemies: definition.enemies.map((enemy) => ({
+      id: enemy.id,
+      name: enemy.name,
+      x: enemy.spawn.x,
+      y: enemy.spawn.y,
+      radius: enemy.radius,
+      speed: enemy.speed,
+      isAlive: true,
+      impactFlash: 0,
+      isTargeted: false,
+    })),
   };
 }

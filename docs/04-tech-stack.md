@@ -56,6 +56,8 @@ Record only official or primary sources for selected technologies.
 - Defer deployment conventions until a hosted environment is needed.
 - Use `apps/web` for the Vue shell, `apps/api` as the reserved backend boundary, and `packages/*` for shared runtime code.
 - Run local verification through `pnpm typecheck` and `pnpm build`.
+- Use `packages/content-config` as the source of truth for scenario definitions, attack timelines, and asset manifests.
+- Support three asset manifest modes in the content schema: `sprite-sheet`, `frame-sequence`, and `generated`.
 
 ## Risks
 

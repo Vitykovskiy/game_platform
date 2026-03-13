@@ -1,3 +1,4 @@
+import type { AssetDefinition, ResolvedContent } from '@game-platform/content-config';
 import {
   createAnimationPlayer,
   createCanvasSpriteRenderer,
@@ -33,23 +34,27 @@ export type CombatEffectsAdapter = {
   draw: (context: CanvasRenderingContext2D, arrowFlight: ActiveArrowFlight | null) => void;
 };
 
-export function createCombatEffectsAdapter(): CombatEffectsAdapter {
+export function createCombatEffectsAdapter(content: ResolvedContent): CombatEffectsAdapter {
   const renderer = createCanvasSpriteRenderer();
+  const releaseAsset = content.assetsById.get(content.scenario.attack.visuals.releaseEffectAssetId);
+  const projectileAsset = content.assetsById.get(content.scenario.attack.visuals.projectileEffectAssetId);
+  const impactAsset = content.assetsById.get(content.scenario.attack.visuals.impactEffectAssetId);
+
   const releaseEffect = createEffect({
     renderer,
-    frames: createPulseFrames('#f7caa4', '#d8643d'),
+    frames: createGeneratedFrames(releaseAsset),
     duration: 220,
     scale: 1.1,
   });
   const impactEffect = createEffect({
     renderer,
-    frames: createImpactFrames('#ffe2b5', '#d85f31'),
+    frames: createGeneratedFrames(impactAsset),
     duration: 260,
     scale: 1.3,
   });
   const arrowEffect = createEffect({
     renderer,
-    frames: createArrowFrames('#f2d0a8', '#8a4026'),
+    frames: createGeneratedFrames(projectileAsset),
     duration: 180,
     scale: 0.95,
   });
@@ -84,6 +89,23 @@ export function createCombatEffectsAdapter(): CombatEffectsAdapter {
       drawEffect(renderer, context, impactEffect, impactEffect.player.getSnapshot());
     },
   };
+}
+
+function createGeneratedFrames(asset: AssetDefinition | undefined): HTMLCanvasElement[] {
+  if (!asset || asset.kind !== 'generated') {
+    throw new Error('Combat effects currently require generated assets in the first iteration.');
+  }
+
+  switch (asset.generator) {
+    case 'pulse-release':
+      return createPulseFrames('#f7caa4', '#d8643d');
+    case 'impact-burst':
+      return createImpactFrames('#ffe2b5', '#d85f31');
+    case 'arrow-flight':
+      return createArrowFrames('#f2d0a8', '#8a4026');
+  }
+
+  throw new Error(`Unsupported generated asset "${String(asset.generator)}".`);
 }
 
 function createEffect(input: {

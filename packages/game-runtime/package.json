@@ -13,6 +13,7 @@
     "typescript": "^5.8.2"
   },
   "dependencies": {
+    "@game-platform/content-config": "workspace:*",
     "@vitykovskiy/canvas-sprite-animations": "0.1.5"
   }
 }

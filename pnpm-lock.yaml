@@ -12,6 +12,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@game-platform/content-config':
+        specifier: workspace:*
+        version: link:../../packages/content-config
       '@game-platform/game-runtime':
         specifier: workspace:*
         version: link:../../packages/game-runtime
@@ -35,8 +38,17 @@ importers:
         specifier: ^2.2.8
         version: 2.2.12(typescript@5.9.3)
 
+  packages/content-config:
+    devDependencies:
+      typescript:
+        specifier: ^5.8.2
+        version: 5.9.3
+
   packages/game-runtime:
     dependencies:
+      '@game-platform/content-config':
+        specifier: workspace:*
+        version: link:../content-config
       '@vitykovskiy/canvas-sprite-animations':
         specifier: 0.1.5
         version: 0.1.5

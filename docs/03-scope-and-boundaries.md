@@ -10,6 +10,7 @@
 - Asset loading support for sprite sheets and frame folders.
 - Initial progression hooks such as experience gain after scenario completion.
 - A data-driven content layer for at least enemies, words, encounter setup, and asset references.
+- A first shared content package with scenario schema, attack configuration, and asset manifests.
 - Architectural preparation for a future Node.js and NestJS backend in a monorepo.
 
 ## Out Of Scope
