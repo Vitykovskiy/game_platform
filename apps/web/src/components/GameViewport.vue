@@ -32,6 +32,9 @@ watch(hostRef, (value) => {
       <span class="hud-pill">Mode: {{ props.mode }}</span>
       <span class="hud-pill">Phase: {{ props.runtimeState.phase }}</span>
       <span class="hud-pill">Ticks: {{ props.runtimeState.tick }}</span>
+      <span class="hud-pill" v-if="props.runtimeState.matchedEnemyName">
+        Target: {{ props.runtimeState.matchedEnemyName }}
+      </span>
     </div>
     <div ref="hostRef" class="runtime-host"></div>
   </div>

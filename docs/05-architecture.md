@@ -15,7 +15,7 @@ Current workspace layout:
 | Component | Responsibility | Inputs | Outputs | Notes |
 | --- | --- | --- | --- | --- |
 | Web App Shell | Menus, pause state, loading flow, overlays, and session entry | User UI actions, game state snapshots | Commands to game runtime, rendered UI | Implemented in `apps/web` |
-| Game Runtime | Frame loop, entity updates, combat rules, event dispatch | Input events, content config, asset handles | Render state, gameplay events, scenario outcomes | Implemented in `packages/game-runtime` and kept framework-agnostic |
+| Game Runtime | Frame loop, entity updates, combat rules, typing input resolution, and event dispatch | Input events, content config, asset handles | Render state, gameplay events, scenario outcomes | Implemented in `packages/game-runtime` and kept framework-agnostic |
 | Render Layer | Draw world, entities, effects, and animation frames | Runtime scene state, animation state | Canvas output | Must be optimized for canvas performance |
 | Animation Adapter | Bridge runtime events to `@vitykovskiy/canvas-sprite-animations` | Gameplay events, entity state, asset metadata | Animation playback state | Core integration seam |
 | Audio System | Play timed sound effects and layered combat audio | Gameplay events, timing payloads | Sound playback | Must support phased attacks |
@@ -34,10 +34,11 @@ Current workspace layout:
 ## Data Flows
 
 1. The player starts a scenario through the Vue shell, which initializes the gameplay runtime with scenario and asset configuration.
-2. The asset loader resolves sprites, frames, and sounds, then passes ready handles into the runtime and animation adapter.
-3. The runtime updates enemy movement, typing state, combat state, and event timelines on each frame.
-4. Gameplay events trigger animation playback and timed audio playback through explicit event payloads.
-5. Scenario completion produces progression outcomes that the shell can display immediately and a future backend can persist later.
+2. The runtime owns the typing buffer, target matching, and kill resolution for the active scenario while Vue remains responsible for shell controls and overlays.
+3. The asset loader resolves sprites, frames, and sounds, then passes ready handles into the runtime and animation adapter.
+4. The runtime updates enemy movement, typing state, combat state, and event timelines on each frame.
+5. Gameplay events trigger animation playback and timed audio playback through explicit event payloads.
+6. Scenario completion produces progression outcomes that the shell can display immediately and a future backend can persist later.
 
 ## Integrations
 

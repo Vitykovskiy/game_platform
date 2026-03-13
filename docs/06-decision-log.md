@@ -2,6 +2,12 @@
 
 Use ADR-lite entries. Add new decisions to the top.
 
+## 2026-03-13 - Keep typing input resolution inside the gameplay runtime
+
+- Decision: The Vue shell forwards keyboard input during active gameplay, but the runtime owns the input buffer, target matching, and kill resolution.
+- Reason: Typing combat is gameplay state, not UI state, so it should live with the frame loop and combat rules.
+- Consequences: Future combat systems can extend the runtime package without moving input matching into components or overlays.
+
 ## 2026-03-13 - Use Vue only for shell state and keep the frame loop in a shared runtime package
 
 - Decision: Implement the web baseline with Vue for menus, overlays, and session controls, while the canvas runtime lives in `packages/game-runtime`.

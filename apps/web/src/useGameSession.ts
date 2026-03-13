@@ -64,18 +64,25 @@ export function useGameSession() {
   };
 
   const onKeydown = (event: KeyboardEvent) => {
-    if (event.key !== 'Escape' || mode.value === 'menu') {
+    if (mode.value === 'menu') {
       return;
     }
 
-    event.preventDefault();
+    if (event.key === 'Escape') {
+      event.preventDefault();
+
+      if (mode.value === 'running') {
+        pause();
+        return;
+      }
+
+      resume();
+      return;
+    }
 
     if (mode.value === 'running') {
-      pause();
-      return;
+      runtime?.handleKey(event.key);
     }
-
-    resume();
   };
 
   onMounted(() => {
@@ -96,7 +103,11 @@ export function useGameSession() {
       return 'Press Escape or Resume to continue from the current host state.';
     }
 
-    return 'The runtime owns the frame loop while Vue stays responsible for shell controls.';
+    if (mode.value === 'running' && runtimeState.value.phase === 'completed') {
+      return 'The scenario is complete. Exit to the menu or move on to the next gameplay task.';
+    }
+
+    return 'Type enemy names to kill them. Escape pauses the session.';
   });
 
   return {
