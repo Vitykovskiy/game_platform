@@ -2,20 +2,20 @@
 
 ## Project Summary
 
-Project name: `<fill-project-name>`
+Project name: `game_platform`
 
 Short description:
-Use this repository to manage project discovery, planning, implementation, and operational decisions through a consistent AI-assisted workflow.
+Web platform for an isometric dark fantasy action-RPG centered on typing combat, built through an iterative AI-assisted workflow.
 
 ## Goal
 
-Describe the business objective the project exists to achieve. Keep this section current when strategy changes.
+Create a playable demo that validates a typing-based dark fantasy combat loop and establishes a reusable platform for future content-driven expansion.
 
 ## Current Status
 
 - Lifecycle stage: `Discovery`
-- Delivery status: `Environment validated`
-- Current focus: `Business task intake`
+- Delivery status: `Intake documented; initial backlog created`
+- Current focus: `Start issue #2: monorepo baseline and web app shell`
 
 ## GitHub Project
 
