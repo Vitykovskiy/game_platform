@@ -14,8 +14,8 @@ Create a playable demo that validates a typing-based dark fantasy combat loop an
 ## Current Status
 
 - Lifecycle stage: `Discovery`
-- Delivery status: `Issue #4 in progress`
-- Current focus: `Phased combat events with animations and sound`
+- Delivery status: `Issue #4 completed; phased combat timeline established`
+- Current focus: `Start issue #5: asset loading and data-driven content configuration`
 
 ## GitHub Project
 
