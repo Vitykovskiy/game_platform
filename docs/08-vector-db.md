@@ -2,7 +2,7 @@
 
 ## Current Position
 
-Default status: `Approved for setup, awaiting OpenAI API key`
+Default status: `Enabled locally with Qdrant`
 
 Vector DB is optional and must not be activated automatically.
 
@@ -76,9 +76,9 @@ The agent may start `docker-compose.vector-db.yml` only after:
 - Provider selected: `OpenAI`
 - Model selected: `text-embedding-3-small`
 - `.env` prepared: `Yes`
-- `OPENAI_API_KEY` filled: `No`
-- Qdrant started: `No`
+- `OPENAI_API_KEY` filled: `Yes`
+- Qdrant started: `Yes`
 
 ## Remaining Action
 
-Fill `OPENAI_API_KEY` in `.env`. After that, the agent can start `docker-compose.vector-db.yml`.
+Implement the ingestion and retrieval workflow that will actually create collections and write embeddings into Qdrant.
