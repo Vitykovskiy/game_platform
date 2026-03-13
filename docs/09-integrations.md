@@ -2,10 +2,10 @@
 
 ## GitHub Project
 
-- URL: `<paste GitHub Project URL here>`
+- URL: `https://github.com/users/Vitykovskiy/projects/5`
 - Board type: `Kanban`
-- Required statuses present: `yes/no`
-- Required fields present: `Status`, `Priority`, `Area`
+- Required statuses present: `Partial`
+- Required fields present: `Yes`
 
 ## Environment Variables
 
@@ -27,13 +27,13 @@
 
 | Secret | Where It Lives | Purpose | Status |
 | --- | --- | --- | --- |
-| `gh` auth token | GitHub CLI auth store | Issues and Project automation | Unknown |
+| `gh` auth token | GitHub CLI auth store | Issues and Project automation | Available via `gh auth status` |
 | Embedding provider key | `.env` or external secret manager | Optional vector DB embeddings | Not set |
 
 ## Integration Status
 
-- GitHub repository access: `Unknown`
-- GitHub Project access: `Unknown`
+- GitHub repository access: `Validated`
+- GitHub Project access: `Validated`
 - Vector DB: `Disabled by default`
 
 ## Setup Notes
@@ -41,3 +41,6 @@
 - Update this file as integrations are connected.
 - Do not store production secrets in committed files.
 - If the project uses a separate secret manager, document the reference location here.
+- Current GitHub Project fields include `Status`, `Priority`, and `Area`.
+- Current GitHub Project status options are `Backlog`, `In Progress`, and `Done`.
+- Template target statuses are `Backlog`, `In progress`, and `Closed`; this mismatch remains to be normalized.

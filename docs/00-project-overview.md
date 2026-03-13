@@ -14,12 +14,12 @@ Describe the business objective the project exists to achieve. Keep this section
 ## Current Status
 
 - Lifecycle stage: `Discovery`
-- Delivery status: `Environment not yet validated`
-- Current focus: `Complete business task intake and connect GitHub Project`
+- Delivery status: `Environment validated`
+- Current focus: `Business task intake`
 
 ## GitHub Project
 
-- URL: `<paste GitHub Project URL in docs/09-integrations.md and mirror here if useful>`
+- URL: `https://github.com/users/Vitykovskiy/projects/5`
 - Board model: `Kanban`
 - Required statuses: `Backlog`, `In progress`, `Closed`
 
