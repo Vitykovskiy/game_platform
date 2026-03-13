@@ -2,6 +2,18 @@
 
 Use ADR-lite entries. Add new decisions to the top.
 
+## 2026-03-13 - Use Vue only for shell state and keep the frame loop in a shared runtime package
+
+- Decision: Implement the web baseline with Vue for menus, overlays, and session controls, while the canvas runtime lives in `packages/game-runtime`.
+- Reason: The project needs a clear boundary between reactive UI concerns and the imperative game loop before real gameplay systems are added.
+- Consequences: Future gameplay tasks should extend the runtime package and expose narrow adapters to the Vue shell instead of embedding frame-driven logic in components.
+
+## 2026-03-13 - Establish the repository as a pnpm workspace monorepo
+
+- Decision: Use `pnpm-workspace.yaml` with `apps/web`, `apps/api`, and `packages/*` as the initial repository structure.
+- Reason: The first delivery task requires a monorepo-ready baseline that can host the current web shell and a deferred backend without splitting the project into multiple repos.
+- Consequences: Shared code should move into packages early, and application-specific code should stay inside the corresponding app workspace.
+
 ## 2026-03-13 - Use a client-first monorepo and defer backend runtime
 
 - Decision: Treat the first iteration as a client-first playable demo in a monorepo, while preserving a future seam for a Node.js and NestJS backend.

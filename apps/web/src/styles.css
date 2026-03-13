@@ -1,0 +1,182 @@
+:root {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #f3ede2;
+  background:
+    radial-gradient(circle at top, rgba(173, 103, 54, 0.28), transparent 38%),
+    linear-gradient(180deg, #17100d 0%, #0c1116 100%);
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) minmax(420px, 1fr);
+  min-height: 100vh;
+}
+
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 3rem;
+  background: linear-gradient(180deg, rgba(33, 23, 18, 0.88), rgba(15, 15, 18, 0.7));
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.eyebrow,
+.card-label {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  color: #d79d70;
+}
+
+.hero-panel h1,
+.session-card h2 {
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hero-panel h1 {
+  font-size: clamp(2.8rem, 5vw, 4.6rem);
+}
+
+.summary,
+.session-card p,
+.overlay-card p {
+  margin: 0;
+  color: rgba(243, 237, 226, 0.8);
+}
+
+.session-card,
+.overlay-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: rgba(39, 31, 26, 0.78);
+  border: 1px solid rgba(215, 157, 112, 0.2);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.primary-action,
+.secondary-action {
+  min-width: 148px;
+  padding: 0.85rem 1.2rem;
+  border-radius: 999px;
+  border: 0;
+  cursor: pointer;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.primary-action {
+  background: linear-gradient(135deg, #cf8752, #a6492d);
+  color: #fff7ef;
+}
+
+.secondary-action {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f3ede2;
+}
+
+.primary-action:hover,
+.secondary-action:hover {
+  transform: translateY(-1px);
+}
+
+.play-surface {
+  position: relative;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewport-shell {
+  width: min(100%, 1040px);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hud-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hud-pill {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(17, 20, 26, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+}
+
+.runtime-host {
+  min-height: 640px;
+  border-radius: 24px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(245, 196, 141, 0.08), rgba(10, 13, 18, 0)),
+    rgba(10, 13, 18, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+}
+
+.pause-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(7, 10, 14, 0.54);
+  backdrop-filter: blur(4px);
+}
+
+.overlay-card {
+  width: min(420px, calc(100% - 2rem));
+}
+
+@media (max-width: 960px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel,
+  .play-surface {
+    padding: 1.5rem;
+  }
+
+  .runtime-host {
+    min-height: 480px;
+  }
+}

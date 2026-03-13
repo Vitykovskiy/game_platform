@@ -2,7 +2,7 @@
 
 ## Current Decision Status
 
-Status: `Initial direction agreed after intake; implementation details remain open`
+Status: `Monorepo baseline and web shell established`
 
 ## Candidate Stack Summary
 
@@ -49,6 +49,8 @@ Record only official or primary sources for selected technologies.
 - Treat content definitions as versioned project assets, not as incidental constants embedded across the codebase.
 - Add tests first around deterministic systems: event timing, content parsing, and scenario rules.
 - Defer deployment conventions until a hosted environment is needed.
+- Use `apps/web` for the Vue shell, `apps/api` as the reserved backend boundary, and `packages/*` for shared runtime code.
+- Run local verification through `pnpm typecheck` and `pnpm build`.
 
 ## Risks
 

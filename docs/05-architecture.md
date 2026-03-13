@@ -4,18 +4,24 @@
 
 The first iteration is a client-first game platform. The player interacts with a browser-based runtime that combines a Vue application shell with a canvas-driven gameplay engine. A future backend may provide progression, persistence, and broader game services, but the first vertical slice runs locally without a live server dependency.
 
+Current workspace layout:
+
+- `apps/web`: Vue shell and runtime host
+- `apps/api`: deferred backend boundary
+- `packages/game-runtime`: framework-agnostic runtime surface for the gameplay loop
+
 ## Components
 
 | Component | Responsibility | Inputs | Outputs | Notes |
 | --- | --- | --- | --- | --- |
-| Web App Shell | Menus, pause state, loading flow, overlays, and session entry | User UI actions, game state snapshots | Commands to game runtime, rendered UI | Best fit for Vue |
-| Game Runtime | Frame loop, entity updates, combat rules, event dispatch | Input events, content config, asset handles | Render state, gameplay events, scenario outcomes | Should stay framework-agnostic |
+| Web App Shell | Menus, pause state, loading flow, overlays, and session entry | User UI actions, game state snapshots | Commands to game runtime, rendered UI | Implemented in `apps/web` |
+| Game Runtime | Frame loop, entity updates, combat rules, event dispatch | Input events, content config, asset handles | Render state, gameplay events, scenario outcomes | Implemented in `packages/game-runtime` and kept framework-agnostic |
 | Render Layer | Draw world, entities, effects, and animation frames | Runtime scene state, animation state | Canvas output | Must be optimized for canvas performance |
 | Animation Adapter | Bridge runtime events to `@vitykovskiy/canvas-sprite-animations` | Gameplay events, entity state, asset metadata | Animation playback state | Core integration seam |
 | Audio System | Play timed sound effects and layered combat audio | Gameplay events, timing payloads | Sound playback | Must support phased attacks |
 | Content Config | Define enemies, names, encounters, asset references, and progression hooks | Static files, future editor output | Parsed scenario definitions | First step toward designer-friendly workflow |
 | Asset Loader | Load sprite sheets, frame folders, and audio assets | Asset manifests, file references | Cached runtime assets | Late assets must not require code rewrites |
-| Future API | Progression, persistence, content services | Web client requests | Saved or shared game state | Deferred beyond first iteration |
+| Future API | Progression, persistence, content services | Web client requests | Saved or shared game state | Reserved in `apps/api`; deferred beyond first iteration |
 
 ## Responsibility Boundaries
 

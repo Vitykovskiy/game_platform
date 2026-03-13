@@ -14,8 +14,8 @@ Create a playable demo that validates a typing-based dark fantasy combat loop an
 ## Current Status
 
 - Lifecycle stage: `Discovery`
-- Delivery status: `Intake documented; initial backlog created`
-- Current focus: `Start issue #2: monorepo baseline and web app shell`
+- Delivery status: `Issue #2 completed; baseline established`
+- Current focus: `Start issue #3: gameplay runtime for enemy movement and typing combat`
 
 ## GitHub Project
 

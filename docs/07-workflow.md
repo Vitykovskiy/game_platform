@@ -52,6 +52,15 @@ Interaction rules:
 - Architecture changes update `docs/05-architecture.md`.
 - Material decisions update `docs/06-decision-log.md`.
 
+## Local Development Commands
+
+- Install dependencies: `pnpm install`
+- Start web shell: `pnpm dev`
+- Start web shell explicitly: `pnpm dev:web`
+- Start deferred API placeholder: `pnpm dev:api`
+- Run workspace typechecks: `pnpm typecheck`
+- Run workspace builds: `pnpm build`
+
 ## Finalize -> Persist -> Reset Context
 
 Before the agent clears context after a task, it must:
