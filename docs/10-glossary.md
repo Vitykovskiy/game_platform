@@ -12,6 +12,9 @@
 - Environment check: validation of local tooling, repository wiring, GitHub access, and baseline readiness.
 - Vector DB: database optimized for similarity search over embeddings.
 - Embedding provider: model runtime or service that converts content into vector representations.
+- Sprite sheet: a regular-grid image containing multiple animation frames.
+- Frame sequence: an animation represented by separate frame images instead of a packed sheet.
+- Generated asset: a runtime-created placeholder or procedural visual effect used before final authored assets exist.
 
 ## Working Definitions
 

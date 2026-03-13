@@ -2,6 +2,12 @@
 
 Use ADR-lite entries. Add new decisions to the top.
 
+## 2026-03-13 - Define the first content pack around a constrained isometric action set
+
+- Decision: Limit the first production contract to a narrow dark fantasy combat set with one viewport target, one sample scenario, and a minimal action list for player and enemies.
+- Reason: The current milestone needs a usable content brief more than a broad asset taxonomy.
+- Consequences: The first asset pack can stay intentionally small, while future milestones can expand direction sets, animation states, and scenario complexity from a stable base.
+
 ## 2026-03-13 - Move scenario and asset definitions into a shared content package
 
 - Decision: Store the first scenario, attack configuration, and asset manifest in `packages/content-config` and load them into the runtime through a resolver.

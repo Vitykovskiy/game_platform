@@ -14,8 +14,8 @@ Create a playable demo that validates a typing-based dark fantasy combat loop an
 ## Current Status
 
 - Lifecycle stage: `Discovery`
-- Delivery status: `Issue #5 completed; data-driven content layer established`
-- Current focus: `Start issue #6: technical content constraints and sample scenario spec`
+- Delivery status: `Issue #6 completed; first content production contract established`
+- Current focus: `Review the first playable slice and define the next gameplay iteration`
 
 ## GitHub Project
 
@@ -36,6 +36,7 @@ Create a playable demo that validates a typing-based dark fantasy combat loop an
 - `docs/08-vector-db.md`: optional semantic retrieval decision
 - `docs/09-integrations.md`: GitHub Project URL, env vars, tokens
 - `docs/10-glossary.md`: agreed vocabulary
+- `docs/11-content-production-spec.md`: first-version content contract and sample scenario spec
 
 ## Required Agent Reading Order
 
